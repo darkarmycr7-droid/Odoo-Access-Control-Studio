@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_acs_profile_admin,Access profiles: manage,acs.profile,group_acs_admin,crud,
+access_acs_view_type_user,View types: read,acs.view.type,base.group_user,r,
+access_acs_view_type_admin,View types: manage,acs.view.type,group_acs_admin,crud,
+access_acs_model_rule_admin,Model rules: manage,acs.model.rule,group_acs_admin,crud,
+access_acs_field_rule_admin,Field rules: manage,acs.field.rule,group_acs_admin,crud,
+access_acs_record_rule_admin,Record filters: manage,acs.record.rule,group_acs_admin,crud,
+access_acs_element_rule_admin,Screen elements: manage,acs.element.rule,group_acs_admin,crud,
+access_acs_effective_access_admin,Effective access: use,acs.effective.access,group_acs_admin,crud,

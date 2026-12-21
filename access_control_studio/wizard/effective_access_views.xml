@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="acs_effective_access_view_form" model="ir.ui.view">
+        <field name="name">acs.effective.access.form</field>
+        <field name="model">acs.effective.access</field>
+        <field name="arch" type="xml">
+            <form string="Effective Access" class="o_acs_ea_form">
+                <group>
+                    <group>
+                        <field name="user_id" options="{'no_create': True}" placeholder="Choose a user…"/>
+                    </group>
+                    <group>
+                        <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="summary" nolabel="1" readonly="1"/>
+                <footer>
+                    <button string="Close" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_acs_effective_access" model="ir.actions.act_window">
+        <field name="name">Effective Access</field>
+        <field name="res_model">acs.effective.access</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

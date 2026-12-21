@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Profile: cards ================= -->
+    <record id="acs_profile_view_kanban" model="ir.ui.view">
+        <field name="name">acs.profile.kanban</field>
+        <field name="model">acs.profile</field>
+        <field name="arch" type="xml">
+            <kanban class="o_acs_profile_kanban" highlight_color="color" default_order="sequence, name">
+                <field name="readonly_user"/>
+                <field name="block_login"/>
+                <field name="block_debug"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="card" class="o_acs_card p-0">
+                        <div class="o_acs_card_head">
+                            <div class="o_acs_card_icon"><i class="oi" data-icon="security" role="img" title="security"/></div>
+                            <div class="o_acs_card_title">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="description" class="o_acs_card_desc text-muted"/>
+                            </div>
+                        </div>
+                        <div class="o_acs_card_flags">
+                            <span t-if="record.readonly_user.raw_value" class="o_acs_chip o_acs_chip_warn">Read-only</span>
+                            <span t-if="record.block_login.raw_value" class="o_acs_chip o_acs_chip_danger">Login blocked</span>
+                            <span t-if="record.block_debug.raw_value" class="o_acs_chip">No developer mode</span>
+                            <span t-if="!record.active.raw_value" class="o_acs_chip o_acs_chip_muted">Inactive</span>
+                        </div>
+                        <div class="o_acs_card_stats">
+                            <div><field name="affected_user_count"/><small>users</small></div>
+                            <div><field name="menu_count"/><small>menus</small></div>
+                            <div><field name="model_rule_count"/><small>models</small></div>
+                            <div><field name="field_rule_count"/><small>fields</small></div>
+                            <div><field name="record_rule_count"/><small>filters</small></div>
+                            <div><field name="element_rule_count"/><small>screens</small></div>
+                        </div>
+                        <footer class="o_acs_card_foot">
+                            <field name="user_ids" widget="many2many_avatar_user"/>
+                            <field name="group_ids" widget="many2many_tags" class="ms-auto text-truncate"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="acs_profile_view_list" model="ir.ui.view">
+        <field name="name">acs.profile.list</field>
+        <field name="model">acs.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
+                <field name="group_ids" widget="many2many_tags" optional="show"/>
+                <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company" optional="show"/>
+                <field name="affected_user_count" string="Users"/>
+                <field name="readonly_user" optional="show"/>
+                <field name="block_login" optional="hide"/>
+                <field name="model_rule_count" string="Models" optional="show"/>
+                <field name="field_rule_count" string="Fields" optional="show"/>
+                <field name="record_rule_count" string="Filters" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="acs_profile_view_search" model="ir.ui.view">
+        <field name="name">acs.profile.search</field>
+        <field name="model">acs.profile</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_ids"/>
+                <field name="group_ids"/>
+                <filter name="readonly" string="Read-only users" domain="[('readonly_user', '=', True)]"/>
+                <filter name="blocked" string="Login blocked" domain="[('block_login', '=', True)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================= Profile: form ================= -->
+    <record id="acs_profile_view_form" model="ir.ui.view">
+        <field name="name">acs.profile.form</field>
+        <field name="model">acs.profile</field>
+        <field name="arch" type="xml">
+            <form class="o_acs_profile_form">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_affected_users" type="object" class="oe_stat_button" icon="group">
+                            <field name="affected_user_count" widget="statinfo" string="Users Affected"/>
+                        </button>
+                        <button name="action_effective_access" type="object" class="oe_stat_button" icon="visibility"
+                                string="Effective Access"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name" string="Profile"/>
+                        <h1><field name="name" placeholder="e.g. Sales team – no deletes"/></h1>
+                        <field name="description" placeholder="What is this profile for?" class="text-muted"/>
+                    </div>
+
+                    <div class="o_acs_who">
+                        <div class="o_acs_who_title"><i class="oi" data-icon="person" role="img" title="person"/> Applies to</div>
+                        <group class="mt-0">
+                            <group>
+                                <field name="user_ids" widget="many2many_avatar_user" placeholder="Choose users…"/>
+                                <field name="group_ids" widget="many2many_tags" placeholder="…and/or every member of these groups"/>
+                            </group>
+                            <group>
+                                <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company"
+                                       placeholder="All companies"/>
+                                <field name="sequence" groups="base.group_no_one"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <notebook>
+                        <page name="switches" string="User &amp; Everywhere">
+                            <div class="o_acs_switch_grid">
+                                <div class="o_acs_panel">
+                                    <h6><i class="oi" data-icon="person" role="img" title="person"/> User</h6>
+                                    <div class="o_acs_switch"><field name="readonly_user" widget="boolean_toggle"/><label for="readonly_user"/></div>
+                                    <div class="o_acs_switch"><field name="block_login" widget="boolean_toggle"/><label for="block_login"/></div>
+                                    <div class="o_acs_switch"><field name="block_debug" widget="boolean_toggle"/><label for="block_debug"/></div>
+                                </div>
+                                <div class="o_acs_panel">
+                                    <h6><i class="oi" data-icon="public" role="img" title="public"/> In every app</h6>
+                                    <div class="o_acs_switch"><field name="hide_export" widget="boolean_toggle"/><label for="hide_export"/></div>
+                                    <div class="o_acs_switch"><field name="hide_import" widget="boolean_toggle"/><label for="hide_import"/></div>
+                                    <div class="o_acs_switch"><field name="hide_archive" widget="boolean_toggle"/><label for="hide_archive"/></div>
+                                    <div class="o_acs_switch"><field name="hide_duplicate" widget="boolean_toggle"/><label for="hide_duplicate"/></div>
+                                    <div class="o_acs_switch"><field name="hide_properties" widget="boolean_toggle"/><label for="hide_properties"/></div>
+                                </div>
+                                <div class="o_acs_panel">
+                                    <h6><i class="oi" data-icon="forum" role="img" title="forum"/> Chatter</h6>
+                                    <div class="o_acs_switch"><field name="hide_chatter" widget="boolean_toggle"/><label for="hide_chatter"/></div>
+                                    <div class="o_acs_switch" invisible="hide_chatter"><field name="hide_send" widget="boolean_toggle"/><label for="hide_send"/></div>
+                                    <div class="o_acs_switch" invisible="hide_chatter"><field name="hide_note" widget="boolean_toggle"/><label for="hide_note"/></div>
+                                    <div class="o_acs_switch" invisible="hide_chatter"><field name="hide_activity" widget="boolean_toggle"/><label for="hide_activity"/></div>
+                                </div>
+                            </div>
+                        </page>
+                        <page name="menus" string="Menus">
+                            <p class="o_acs_hint">Hidden menus disappear with everything under them. Hiding an app's top menu hides the app.</p>
+                            <field name="hide_menu_ids" options="{'no_create': True}">
+                                <list>
+                                    <field name="complete_name" string="Menu"/>
+                                    <field name="action" string="Opens"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="models" string="Models">
+                            <p class="o_acs_hint">Per model: refuse create, edit, delete, archive, duplicate, export or import; hide views, actions, reports and chatter parts.</p>
+                            <field name="model_rule_ids" context="{'default_profile_id': id}">
+                                <list>
+                                    <field name="model_id"/>
+                                    <field name="summary" string="Restrictions"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="fields" string="Fields">
+                            <p class="o_acs_hint">Make fields invisible, read-only or required, or remove the link that opens the related record.</p>
+                            <field name="field_rule_ids">
+                                <list editable="bottom">
+                                    <field name="model_id" options="{'no_create': True}"/>
+                                    <field name="field_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="invisible"/>
+                                    <field name="readonly"/>
+                                    <field name="required"/>
+                                    <field name="no_open"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="records" string="Record Filters">
+                            <p class="o_acs_hint">Limit which records users can read, edit, create or delete. Filters only ever narrow what Odoo already allows.</p>
+                            <field name="record_rule_ids">
+                                <list>
+                                    <field name="model_id"/>
+                                    <field name="domain" string="Records Allowed"/>
+                                    <field name="apply_read"/>
+                                    <field name="apply_write"/>
+                                    <field name="apply_create"/>
+                                    <field name="apply_unlink"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="elements" string="Buttons, Tabs &amp; Filters">
+                            <p class="o_acs_hint">Hide buttons, smart buttons, tabs, links, search filters and group-bys. Pick them from the list read from each model's screens.</p>
+                            <field name="element_rule_ids">
+                                <list>
+                                    <field name="model_id"/>
+                                    <field name="element_count"/>
+                                    <field name="element_summary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_acs_profile" model="ir.actions.act_window">
+        <field name="name">Access Profiles</field>
+        <field name="res_model">acs.profile</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first Access Profile</p>
+            <p>A profile restricts what chosen users, or every member of chosen groups, can see and do:
+               menus, models, fields, records, buttons, tabs and the chatter.</p>
+        </field>
+    </record>
+</odoo>

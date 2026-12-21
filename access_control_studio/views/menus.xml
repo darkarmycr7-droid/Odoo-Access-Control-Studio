@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_acs_root" name="Access Control Studio" sequence="95"
+              web_icon="access_control_studio,static/description/icon.png"
+              groups="group_acs_admin"/>
+    <menuitem id="menu_acs_profiles" name="Access Profiles" parent="menu_acs_root"
+              action="action_acs_profile" sequence="10"/>
+    <menuitem id="menu_acs_effective" name="Effective Access" parent="menu_acs_root"
+              action="action_acs_effective_access" sequence="20"/>
+</odoo>

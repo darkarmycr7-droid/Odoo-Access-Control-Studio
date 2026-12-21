@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="access_control_studio.ElementPicker">
+        <div class="o_acs_picker w-100">
+            <div t-if="!this.state.model" class="o_acs_picker_empty">Choose a model first: its buttons, tabs and filters appear here.</div>
+            <t t-else="">
+                <div class="o_acs_picker_bar d-flex align-items-center gap-2 mb-2">
+                    <div class="o_acs_picker_search flex-grow-1 position-relative">
+                        <i class="oi o_acs_picker_search_icon" data-icon="search"/>
+                        <input type="text" class="form-control form-control-sm" placeholder="Search buttons, tabs, filters…"
+                               t-att-value="this.state.search" t-on-input="this.onSearch"/>
+                    </div>
+                    <button type="button" class="btn btn-sm" t-att-class="this.state.onlyTicked ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-on-click="this.toggleOnlyTicked">
+                        Hidden only <span class="badge text-bg-light ms-1" t-out="this.selected.size"/>
+                    </button>
+                </div>
+                <div t-if="this.state.loading" class="o_acs_picker_empty"><i class="oi oi-spin" data-icon="autorenew"/> Reading the views…</div>
+                <div t-elif="this.state.error" class="alert alert-warning mb-0" t-out="this.state.error"/>
+                <div t-elif="!this.groups.length" class="o_acs_picker_empty">Nothing found.</div>
+                <div t-else="" class="o_acs_picker_groups">
+                    <section t-foreach="this.groups" t-as="group" t-key="group.kind" class="o_acs_picker_group">
+                        <header class="d-flex align-items-center">
+                            <span class="o_acs_picker_group_title" t-out="group.label"/>
+                            <span class="o_acs_picker_count ms-2"><t t-out="group.count"/> / <t t-out="group.items.length"/> hidden</span>
+                            <t t-if="!this.props.readonly">
+                                <button type="button" class="btn btn-link btn-sm ms-auto p-0" t-on-click="() => this.setGroup(group, true)">Hide all</button>
+                                <button type="button" class="btn btn-link btn-sm ms-2 p-0" t-on-click="() => this.setGroup(group, false)">Show all</button>
+                            </t>
+                        </header>
+                        <div class="o_acs_picker_items">
+                            <label t-foreach="group.items" t-as="item" t-key="item.key"
+                                   class="o_acs_picker_item" t-att-class="{ 'o_acs_ticked': this.isTicked(item.key), 'o_acs_ro': this.props.readonly }"
+                                   t-att-title="item.views">
+                                <input type="checkbox" class="form-check-input mt-0" t-att-checked="this.isTicked(item.key)"
+                                       t-att-disabled="this.props.readonly" t-on-change="() => this.toggle(item.key)"/>
+                                <span class="o_acs_picker_label" t-out="item.label"/>
+                                <code t-if="item.showName" class="o_acs_picker_name" t-out="item.name"/>
+                            </label>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

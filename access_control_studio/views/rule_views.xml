@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="acs_model_rule_view_form" model="ir.ui.view">
+        <field name="name">acs.model.rule.form</field>
+        <field name="model">acs.model.rule</field>
+        <field name="arch" type="xml">
+            <form class="o_acs_rule_form">
+                <sheet>
+                    <group>
+                        <field name="model_id" options="{'no_create': True, 'no_open': True}" placeholder="Choose a model…"/>
+                        <field name="note" placeholder="Why this rule exists (optional)"/>
+                    </group>
+                    <div class="o_acs_switch_grid" invisible="not model_id">
+                        <div class="o_acs_panel">
+                            <h6><i class="oi" data-icon="lock" role="img" title="lock"/> Records</h6>
+                            <div class="o_acs_switch"><field name="readonly" widget="boolean_toggle"/><label for="readonly"/></div>
+                            <div class="o_acs_switch" invisible="readonly"><field name="no_create" widget="boolean_toggle"/><label for="no_create"/></div>
+                            <div class="o_acs_switch" invisible="readonly"><field name="no_edit" widget="boolean_toggle"/><label for="no_edit"/></div>
+                            <div class="o_acs_switch" invisible="readonly"><field name="no_delete" widget="boolean_toggle"/><label for="no_delete"/></div>
+                            <div class="o_acs_switch"><field name="no_archive" widget="boolean_toggle"/><label for="no_archive"/></div>
+                            <div class="o_acs_switch"><field name="no_duplicate" widget="boolean_toggle"/><label for="no_duplicate"/></div>
+                        </div>
+                        <div class="o_acs_panel">
+                            <h6><i class="oi" data-icon="swap_vert" role="img" title="swap_vert"/> Data in and out</h6>
+                            <div class="o_acs_switch"><field name="no_export" widget="boolean_toggle"/><label for="no_export"/></div>
+                            <div class="o_acs_switch"><field name="no_import" widget="boolean_toggle"/><label for="no_import"/></div>
+                        </div>
+                        <div class="o_acs_panel">
+                            <h6><i class="oi" data-icon="forum" role="img" title="forum"/> Chatter</h6>
+                            <div class="o_acs_switch"><field name="hide_chatter" widget="boolean_toggle"/><label for="hide_chatter"/></div>
+                            <div class="o_acs_switch" invisible="hide_chatter"><field name="hide_send" widget="boolean_toggle"/><label for="hide_send"/></div>
+                            <div class="o_acs_switch" invisible="hide_chatter"><field name="hide_note" widget="boolean_toggle"/><label for="hide_note"/></div>
+                            <div class="o_acs_switch" invisible="hide_chatter"><field name="hide_activity" widget="boolean_toggle"/><label for="hide_activity"/></div>
+                        </div>
+                    </div>
+                    <group invisible="not model_id">
+                        <field name="view_type_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="None"/>
+                        <field name="hidden_server_action_ids" widget="many2many_tags" options="{'no_create': True}"
+                               domain="[('binding_model_id', '=', model_id)]" placeholder="None"/>
+                        <field name="hidden_window_action_ids" widget="many2many_tags" options="{'no_create': True}"
+                               domain="[('binding_model_id', '=', model_id)]" placeholder="None"/>
+                        <field name="hidden_report_ids" widget="many2many_tags" options="{'no_create': True}"
+                               domain="[('binding_model_id', '=', model_id)]" placeholder="None"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="acs_record_rule_view_form" model="ir.ui.view">
+        <field name="name">acs.record.rule.form</field>
+        <field name="model">acs.record.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="model_id" options="{'no_create': True, 'no_open': True}" placeholder="Choose a model…"/>
+                        <field name="model" invisible="1"/>
+                        <field name="note" placeholder="e.g. Salespeople see only their own quotations"/>
+                    </group>
+                    <div invisible="not model_id">
+                        <label for="domain" class="o_form_label"/>
+                        <field name="domain" widget="domain" options="{'model': 'model', 'in_dialog': true}"/>
+                        <div class="o_acs_ops">
+                            <span class="o_acs_ops_title">Apply the filter to</span>
+                            <div class="o_acs_op"><field name="apply_read"/><label for="apply_read"/></div>
+                            <div class="o_acs_op"><field name="apply_write"/><label for="apply_write"/></div>
+                            <div class="o_acs_op"><field name="apply_create"/><label for="apply_create"/></div>
+                            <div class="o_acs_op"><field name="apply_unlink"/><label for="apply_unlink"/></div>
+                        </div>
+                        <p class="o_acs_hint mt-3">
+                            Records outside the filter are not available for the ticked operations, through the screens,
+                            imports and the API alike. A filter only ever narrows what Odoo already allows the user.
+                        </p>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="acs_element_rule_view_form" model="ir.ui.view">
+        <field name="name">acs.element.rule.form</field>
+        <field name="model">acs.element.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="model_id" options="{'no_create': True, 'no_open': True}" placeholder="Choose a model…"/>
+                        <field name="model" invisible="1"/>
+                        <field name="note" placeholder="Why these are hidden (optional)"/>
+                    </group>
+                    <field name="element_keys" widget="acs_element_picker" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

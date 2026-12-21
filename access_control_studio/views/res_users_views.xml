@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_acs" model="ir.ui.view">
+        <field name="name">res.users.form.access.control.studio</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="acs" string="Access Profiles" groups="access_control_studio.group_acs_admin" invisible="share">
+                    <div class="d-flex align-items-center mb-2">
+                        <p class="o_acs_hint mb-0">Profiles chosen for this user. Profiles that apply through a group are shown in Effective Access.</p>
+                        <button name="action_acs_effective_access" type="object" class="btn btn-secondary ms-auto"
+                                string="Effective Access" icon="visibility"/>
+                    </div>
+                    <field name="acs_profile_ids" options="{'no_create': True}">
+                        <list>
+                            <field name="name"/>
+                            <field name="readonly_user"/>
+                            <field name="block_login"/>
+                            <field name="model_rule_count" string="Models"/>
+                            <field name="field_rule_count" string="Fields"/>
+                            <field name="record_rule_count" string="Filters"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
